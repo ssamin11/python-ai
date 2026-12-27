@@ -1,0 +1,20 @@
+# Virtual environments
+.venv/
+venv/
+
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated embedding cache (rebuilt automatically by search.py)
+index.json
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
