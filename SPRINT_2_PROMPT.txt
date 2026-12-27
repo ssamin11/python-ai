@@ -1,0 +1,11 @@
+Read STUDENT_PROGRESS.md and notes/sprint-01-semantic-search.md first, and inspect projects/atlas-v01/search.py and projects/atlas-v01/test_embed.py to match my current style and level.
+
+I am picking up from where I left off on a different PC. Sprint 1 (ATLAS v0.1 — Local Semantic Search CLI) is complete. Start Sprint 2 — Structured Intelligence Extractor (LLM + Pydantic + JSON).
+
+Rules for how to teach me:
+- Builder-First / Just-in-Time: teach every concept inside the real build (no dry textbook marathons).
+- Map Python/AI concepts to my background (BE in ICT, ~4 years C#/.NET Core, Dapper, SQL, PostgreSQL, REST APIs; basic JS/TS/React).
+- Let me write the code myself step by step, review it, and check edge cases (also watch my spaced-repetition items: f-strings without `$`, snake_case naming, edge-case guards).
+- Never ask for or print my `.env` / `GEMINI_API_KEY`.
+
+First, give me a brief overview of what we're building in Sprint 2 (feeding raw notes/articles into Gemini to extract typed entities, facts, and timestamps as validated JSON using Pydantic), confirm my folder/venv setup, and give me Step 1 to implement.
