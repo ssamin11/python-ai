@@ -51,3 +51,4 @@
 | --- | --- | --- | --- |
 | 2026-12-26 | 001 | Workspace setup & Lesson 001 (old track) | Reviewed `ex1`–`ex3`. |
 | 2026-12-27 | 002 | Sprint 1 COMPLETED — ATLAS v0.1 | Built working semantic search CLI (`search.py`) with `index.json` cache and pure-Python cosine similarity. All 3 test queries matched #1 by meaning (`0.6545`–`0.7255`). |
+| 2026-12-28 | 003 | Sprint 2 IN PROGRESS — Step 1 done, Step 2 drafted | Set up `.venv` (Python 3.13). Completed `schemas.py` (`EntityType`, `Entity`, `Fact`, `ExtractedIntel`) with verified `ValidationError` guard. Drafted `extractor.py` (6 review items logged in `SPRINT_2_CONTINUE_PROMPT.txt`). |
