@@ -1,0 +1,48 @@
+{
+  "source_file": "postgres_indexing.md",
+  "summary": "Notes on PostgreSQL indexing strategies, including B-tree, composite, and GIN indexes, along with the importance of using EXPLAIN ANALYZE.",
+  "entities": [
+    {
+      "name": "PostgreSQL",
+      "type": "technology",
+      "context": "Relational database management system referenced for indexing."
+    },
+    {
+      "name": "B-tree",
+      "type": "technology",
+      "context": "Index type used to speed up equality and range queries."
+    },
+    {
+      "name": "GIN",
+      "type": "technology",
+      "context": "Index type that outperforms B-tree for full-text search."
+    },
+    {
+      "name": "EXPLAIN ANALYZE",
+      "type": "technology",
+      "context": "Tool used to verify query plans before adding production indexes."
+    }
+  ],
+  "facts": [
+    {
+      "statement": "PostgreSQL B-tree indexes speed up equality and range queries on large tables.",
+      "date": null,
+      "confidence": 1.0
+    },
+    {
+      "statement": "When queries filter on multiple columns, column order in a composite index matters.",
+      "date": null,
+      "confidence": 1.0
+    },
+    {
+      "statement": "For full-text search, GIN indexes outperform B-tree indexes.",
+      "date": null,
+      "confidence": 1.0
+    },
+    {
+      "statement": "Always verify query plans with EXPLAIN ANALYZE before adding an index in production.",
+      "date": null,
+      "confidence": 1.0
+    }
+  ]
+}
