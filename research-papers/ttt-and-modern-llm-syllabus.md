@@ -1,6 +1,7 @@
 # AI Engineering & Research Journey — Independent Builder Track (Sprint 3–10)
 
-> **Status:** Approved curriculum (2026-12-31). Sprint 1 (completed) and Sprint 2 (in progress) are preserved as-is.
+> **Status: SUPERSEDED on 2027-01-01** by [LEARNING_PATH.md](../LEARNING_PATH.md). Kept for reference only; agents should not follow this plan.
+> Originally approved 2026-12-31.
 
 ---
 

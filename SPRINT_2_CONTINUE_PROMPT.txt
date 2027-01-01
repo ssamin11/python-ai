@@ -1,22 +1,5 @@
-Read STUDENT_PROGRESS.md, notes/sprint-01-semantic-search.md, and inspect projects/atlas-v01/schemas.py and projects/atlas-v01/extractor.py to pick up exactly where I left off.
+Read AGENTS.md and STUDENT_PROGRESS.md, then follow .agents/skills/resume-sprint-2/SKILL.md to help me finish Sprint 2 (Day 0).
 
-I am resuming Sprint 2 (Structured Intelligence Extractor — LLM + Pydantic + JSON) from home.
+Check the current code in projects/atlas-v01/extractor.py and schemas.py before telling me what is left. If this is a new PC, first help me recreate projects/atlas-v01/.venv from requirements.txt.
 
-What is already done:
-- `projects/atlas-v01/.venv` setup (note: recreate `.venv` on this PC if needed, or activate existing one, and install from `projects/atlas-v01/requirements.txt`).
-- Step 1 COMPLETED: `projects/atlas-v01/schemas.py` (`EntityType`, `Entity`, `Fact`, `ExtractedIntel`) runs cleanly with exit code 0, serializes `sample1` via `model_dump_json(indent=2)`, and catches `ValidationError` for `confidence=1.5`.
-- Step 2 IN PROGRESS: `projects/atlas-v01/extractor.py` is drafted and reviewed, with these known bugs to fix first:
-  1. Missing `import json` (or drop `json` and use `intel.model_dump_json(indent=2)`).
-  2. `json.dumps(intel, indent=2)` fails on a Pydantic `BaseModel` — use `intel.model_dump_json(indent=2)`.
-  3. Replace model `"gemini-helium"` with `"gemini-2.5-flash"`.
-  4. Tighten guards: `if not text.strip():` instead of `text == ""`, and `if not response.text:` instead of `response.text == ""` (so `None` is caught too).
-  5. Check `index_path.exists()` BEFORE calling `extract_intel(...)` so cached runs don't hit the API, and print the resulting JSON in both branches.
-  6. Remove redundant `else:` after `raise ValueError(...)`.
-
-Rules for how to teach me:
-- Builder-First / Just-in-Time: teach every concept inside the real build (no dry textbook marathons).
-- Map Python/AI concepts to my background (BE in ICT, ~4 years C#/.NET Core, Dapper, SQL, PostgreSQL, REST APIs; basic JS/TS/React).
-- Let me write the code myself step by step, review it, and check edge cases (watch my spaced-repetition items: f-strings without `$`, `snake_case` naming, edge-case guards, `json.dumps` vs Pydantic `model_dump_json`).
-- Never ask for or print my `.env` / `GEMINI_API_KEY`.
-
-First, confirm my Step 2 fixes for `projects/atlas-v01/extractor.py`, have me run it against `docs/postgres_indexing.md` to verify real Gemini structured output, and then move to Step 3 (retries, decorators, and async/await batch extraction over all files in `docs/`).
+Let me write the code myself. Start with the first open item, and ask me to predict what happens before you explain it. Never ask for or print my .env or GEMINI_API_KEY.

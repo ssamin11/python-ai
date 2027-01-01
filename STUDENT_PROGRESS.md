@@ -1,71 +1,80 @@
-# Student Progress — AI Engineering & Research (Independent Builder Track)
+# Student Progress: AI Engineering & Research
 
-## Profile Summary
+## Profile
 - **Background:** BE in ICT, ~4 years software engineering (C#, .NET Core, Dapper, SQL, PostgreSQL, REST APIs). Basic Python, JS/TS/React.
-- **Learning Strategy:** **Problem-First / Independent Builder & Research Track** — no tutorial hell, no passive marathons. Problem → design & prediction → just-in-time concept → docs/paper excerpt → independent implementation → review & critique → controlled ablation → reflection.
-- **End Goal:** Independent AI engineer & researcher capable of identifying an interesting AI problem, understanding the science behind it, designing controlled experiments, and building solutions — progressing toward adaptive AI, continual learning, and TTT without assuming any single direction is the only answer.
+- **Method:** problem → prediction and design → just-in-time concept → independent implementation → review → controlled experiment → reflection.
+- **Goal:** independently understand, build and investigate AI systems. Research direction is deliberately undecided until Day 26.
 
----
+## Current status
+- **Plan:** [30-day learning path](LEARNING_PATH.md), written down 2027-01-01.
+- **Sprint 1:** completed. ATLAS v0.1 semantic search (`projects/atlas-v01/search.py`).
+- **Sprint 2:** completed. Structured Intelligence Extractor ([notes](notes/sprint-02-structured-extraction.md)).
+- **Next:** Day 1 (`LEARNING_PATH.md`).
 
-## Current Status
-- **Sprint 1:** **COMPLETED** — ATLAS v0.1 Local Semantic Search CLI (`projects/atlas-v01/search.py`).
-- **Sprint 2:** **IN PROGRESS** — Structured Intelligence Extractor (`schemas.py` complete with `ValidationError` test; `extractor.py` drafted and `extract_op.json` holds a valid run on `postgres_indexing.md`; open review items + Step 3 batch/retry/async tracked in [SPRINT_2_CONTINUE_PROMPT.txt](SPRINT_2_CONTINUE_PROMPT.txt)).
-- **Next:** Close out Sprint 2 (fix remaining `extractor.py` review items + Step 3), then launch **Sprint 3**.
+### Sprint 2 open items
+- [x] `extractor.py` checks whether the output file exists *before* calling Gemini
+- [x] The cached result is validated with `ExtractedIntel.model_validate_json(...)` and printed on both paths
+- [x] Remove the redundant `else:` after each `raise`
+- [x] Step 3: batch extraction over `docs/`, with one output per source file in `outputs/`
+- [x] Step 3: retries for temporary API failures (`429, 500, 503, 504` with exponential backoff), and per-file `try/except` with summary
+- [ ] Optional: async version
+- [x] Write short notes in `notes/sprint-02-structured-extraction.md` in your own words
+- Moved to Day 19: Ollama integration
 
----
+### Decisions to confirm
+Defaults are in use until the learner says otherwise.
+- [ ] Pace: 30 study days over about five weeks
+- [ ] Failed gates stop progress until repaired
+- [ ] ATLAS only on Day 0 and Day 25
+- [ ] Colab available from Day 18
 
-## Dual-Track Curriculum (Full Details: [ttt-and-modern-llm-syllabus.md](research-papers/ttt-and-modern-llm-syllabus.md))
+## Phase gates
 
-| Sprint | Engineering Track (ATLAS) | Research Track (Experiments / Lab) | Primary Milestone |
-| --- | --- | --- | --- |
-| **Sprint 1** *(Done)* | ATLAS v0.1 — Local Semantic Search CLI | *(Embeddings & cosine similarity foundations)* | M1 (start) |
-| **Sprint 2** *(In Progress)* | Structured Intelligence Extractor (LLM + Pydantic + JSON) | *(Structured generation & schema reliability)* | M1 |
-| **Sprint 3** | ATLAS v0.2 — Grounded Retrieval + Eval Harness | **Exp A:** In-Context Learning Probe | **M1** |
-| **Sprint 4** | Reproducible Experiment Runner & JSONL Logger | **Exp B:** Weights, Loss & Backprop From Scratch (+ PyTorch) | M2 (start) |
-| **Sprint 5** | ATLAS v0.3 — Open-Weight Provider Layer (Ollama / HF) | **Exp C:** Micro-Transformer & Activation Inspection | **M2** → M3 (start) |
-| **Sprint 6** | ATLAS v0.4 — Eval-Driven Fix (Prompt vs RAG vs LoRA) | **Exp D:** Full Fine-Tune vs LoRA Rank & Collateral Drift | **M3** → M4 (start) |
-| **Sprint 7** | Adversarial Testing of ATLAS Evaluators | **Exp E:** RL, Reward Models & Deliberate Reward Hacking | **M4** |
-| **Sprint 8** | ATLAS v0.5 — Persistent & Temporal Memory (`pgvector` + SQL) | **Exp F:** Continual Learning & Catastrophic Forgetting | M5 (part 1) |
-| **Sprint 9** | Technical Memo — Does ATLAS Actually Need TTT? | **Exp G:** Tiny TTT vs Frozen, ICL, RAG & Recurrent Baselines | **M5** → M6 (start) |
-| **Sprint 10** | Optional ATLAS Research Workbench Packaging | Paper Reproduction, Critique & Original Hypothesis Investigation | **M6 & M7** |
+| Gate | Task | Result | Evidence / gaps |
+|---|---|---|---|
+| 1 (Day 7) | Derive every weight update in a 2-2-1 network | Not attempted | |
+| 2 (Day 14) | Diagnose a failing run from curves and gradients | Not attempted | |
+| 3 (Day 22) | Trace a prompt to a sampled token, with shapes | Not attempted | |
+| 4 (Day 30) | Defend an original experiment | Not attempted | |
 
----
+## Genuinely understood
+Add an entry only when the learner has explained it or shown it working.
 
-## Long-Term Milestones
-- [ ] **M1:** Independently build useful, evaluated AI applications (S1–S3)
-- [ ] **M2:** Understand how neural nets, gradients, and Transformers actually work (S4–S5)
-- [ ] **M3:** Inspect activations and run/modify open-weight models (S5–S6)
-- [ ] **M4:** Implement SFT, LoRA, RL, and reward-hacking experiments (S6–S7)
-- [ ] **M5:** Test continual learning, forgetting, and TTT against strong baselines (S8–S9)
-- [ ] **M6:** Reproduce published research claims and spot hidden assumptions (S9–S10)
-- [ ] **M7:** Formulate and test original research hypotheses rigorously (S10+)
+| Date | Concept | Evidence |
+|---|---|---|
+| 2026-12-27 | Embedding search with cosine similarity | Built `search.py` in pure Python; 3 of 3 test queries ranked the right document first |
+| 2026-12-28 | Pydantic validation | `schemas.py` rejects `confidence=1.5` with a handled `ValidationError` |
+| 2027-01-01 | Exponential-backoff retry policy (transient vs permanent errors) | Correctly traced `429 → 429 → success` = `3s` sleep (`1s + 2s`) and `401` = `1` API call, `0s` sleep |
+| 2027-01-01 | Cache-first batch extraction with per-file error isolation | Fixed `extractor.py` to validate cache before calling Gemini; generated 4 JSON files in `outputs/`; added per-file `try/except` and summary |
 
----
-
-## Completed Sprints & Lessons
-- [x] **Sprint 1 — ATLAS v0.1: Local Semantic Search CLI** (`projects/atlas-v01/search.py`; notes: `notes/sprint-01-semantic-search.md`).
-- [~] **Sprint 2 — Structured Intelligence Extractor** (`schemas.py` verified; `extractor.py` drafted with valid `extract_op.json`; remaining review items + Step 3 pending).
-- [~] Lesson 001 (Old Track): Python basics (`ex1`–`ex3` reviewed).
-
-## Topics Requiring Revision (Spaced Repetition Queue)
+## Revision queue
 - f-strings: `{var}` not `${var}`
-- `snake_case` naming convention (PEP 8)
-- Always trace edge cases (e.g. `if not text.strip():`, `if not response.text:`, zero-norm vectors, mismatched vector lengths)
-- `intel.model_dump_json(indent=2)` instead of `json.dumps` on Pydantic `BaseModel`
-- Check cache existence *before* making external API calls
+- `snake_case` naming (PEP 8)
+- Edge cases: blank text, empty responses, zero-norm vectors, mismatched vector lengths
+- `intel.model_dump_json(indent=2)` instead of `json.dumps` on a Pydantic `BaseModel`
+- Check the cache *before* making an external API call
 
-## Projects & Experiments Completed
-- **ATLAS v0.1 — Local Semantic Search CLI** (`projects/atlas-v01/search.py`)
+## Weak areas
+- NumPy and array shapes: not yet assessed
+- ML mathematics: not yet assessed
 
-## Weak Areas
-*(None blocking — keep checking edge-case guards, cache-before-call ordering, and explaining mechanisms in your own words.)*
+## Research question log
+Add one question per session. Day 26 starts from this list.
 
----
+| Date | Question | What prompted it |
+|---|---|---|
 
-## Session Log
+## Completed work
+- [x] Sprint 1: ATLAS v0.1 ([notes](notes/sprint-01-semantic-search.md))
+- [x] Sprint 2: Structured Intelligence Extractor ([notes](notes/sprint-02-structured-extraction.md))
+- [~] Lesson 001 (old track): Python basics, `ex1`–`ex3` reviewed
+
+## Session log
 | Date | Session | Topics Covered | Outcome / Notes |
 | --- | --- | --- | --- |
 | 2026-12-26 | 001 | Workspace setup & Lesson 001 (old track) | Reviewed `ex1`–`ex3`. |
 | 2026-12-27 | 002 | Sprint 1 COMPLETED — ATLAS v0.1 | Built working semantic search CLI (`search.py`) with `index.json` cache and pure-Python cosine similarity. All 3 test queries matched #1 by meaning (`0.6545`–`0.7255`). |
 | 2026-12-28 | 003 | Sprint 2 IN PROGRESS — Step 1 done, Step 2 drafted | Set up `.venv` (Python 3.13). Completed `schemas.py` (`EntityType`, `Entity`, `Fact`, `ExtractedIntel`) with verified `ValidationError` guard. Drafted `extractor.py` (6 review items logged in `SPRINT_2_CONTINUE_PROMPT.txt`). |
 | 2026-12-31 | 004 | Curriculum Redesign Approved (Sprint 3–10) | Replaced linear ATLAS-only plan with Dual-Track Independent Builder & Research syllabus (`research-papers/ttt-and-modern-llm-syllabus.md`). Preserved Sprint 1 & Sprint 2. |
+| 2027-01-01 | 005 | 30-day path replaces Sprint 3–10 | Added `LEARNING_PATH.md`, `AGENTS.md`, the paper library and agent skills. No new learning content covered. |
+| 2027-01-01 | 006 | Sprint 2 code complete (Day 0) | Fixed cache order, Pydantic cache validation, batch extraction over `docs/*.md` into `outputs/`, per-file `try/except` summary, and `range(3)` exponential-backoff retries on transient `APIError` codes. Verified retry trace (`3s` for two `429`s; `1` call/`0s` for `401`). Only `notes/sprint-02-structured-extraction.md` left. |

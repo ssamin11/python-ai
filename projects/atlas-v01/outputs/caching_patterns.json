@@ -1,0 +1,43 @@
+{
+  "source_file": "caching_patterns.md",
+  "summary": "Overview of distributed caching patterns including cache-aside with TTL and jitter, and write-through caching.",
+  "entities": [
+    {
+      "name": "Redis",
+      "type": "technology",
+      "context": "Used as the store for lazy data loading in cache-aside pattern."
+    },
+    {
+      "name": "Cache-aside",
+      "type": "concept",
+      "context": "Loads data lazily on a miss and stores it in Redis with a TTL."
+    },
+    {
+      "name": "TTL",
+      "type": "concept",
+      "context": "Time-to-live value set on cache keys, which can include random jitter to prevent stampedes."
+    },
+    {
+      "name": "Write-through caching",
+      "type": "concept",
+      "context": "Keeps the database and cache synchronized at the cost of higher write latency."
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Cache-aside loads data lazily on a miss and stores it in Redis with a TTL.",
+      "date": null,
+      "confidence": 1.0
+    },
+    {
+      "statement": "Setting a random jitter on TTL values prevents cache stampedes when many keys expire together.",
+      "date": null,
+      "confidence": 1.0
+    },
+    {
+      "statement": "Write-through caching keeps the database and cache synchronized at the cost of higher write latency.",
+      "date": null,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -1,12 +1,13 @@
 # Research Papers
 
-Progressive reading notes, mathematical derivations, critiques, and small-scale reproductions paired with each sprint (starting in Sprint 3 — no waiting for a finished "foundations" phase).
+- [PAPERS.md](PAPERS.md): the paper library, with links, status, reading depth and timing
+- `notes/`: half-page reading notes, created with the first paper
+- [ttt-and-modern-llm-syllabus.md](ttt-and-modern-llm-syllabus.md): earlier Sprint 3–10 plan, kept for reference only
 
-## Contents
-- [ttt-and-modern-llm-syllabus.md](ttt-and-modern-llm-syllabus.md) — Approved Sprint 3–10 Dual-Track Independent Builder & Research syllabus.
+## How papers are studied here
+1. Read only the section that answers a problem you have already hit.
+2. Identify the core claim, the key assumption, and something the paper does not address.
+3. Run a small version and change one variable to test your own prediction.
+4. Keep honest notes, including negative results.
 
-## How Papers Are Studied Here
-1. Read only the relevant section answering a problem you already hit in an experiment.
-2. Extract the core claim, key assumption, and one thing the paper might gloss over.
-3. Reproduce a minimal version and change one variable to test your own prediction.
-4. Keep honest notes — including negative results and failed hypotheses.
+Full method: [study-paper skill](../.agents/skills/study-paper/SKILL.md).

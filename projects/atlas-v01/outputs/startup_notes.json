@@ -1,0 +1,43 @@
+{
+  "source_file": "startup_notes.md",
+  "summary": "Guidelines for early-stage founders focusing on user validation, small vertical slices, retention, and manual processes before automation.",
+  "entities": [
+    {
+      "name": "Early-stage founders",
+      "type": "person",
+      "context": "Target audience for the startup focus rules."
+    },
+    {
+      "name": "infrastructure",
+      "type": "technology",
+      "context": "Overbuilt by founders before product validation."
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Early-stage founders often overbuild infrastructure before proving product demand.",
+      "date": null,
+      "confidence": 0.95
+    },
+    {
+      "statement": "Founders should talk to users weekly.",
+      "date": null,
+      "confidence": 1.0
+    },
+    {
+      "statement": "Founders should ship small vertical slices.",
+      "date": null,
+      "confidence": 1.0
+    },
+    {
+      "statement": "Founders should measure retention instead of vanity signups.",
+      "date": null,
+      "confidence": 1.0
+    },
+    {
+      "statement": "Repetitive work should be automated only after doing it manually to understand edge cases.",
+      "date": null,
+      "confidence": 1.0
+    }
+  ]
+}

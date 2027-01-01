@@ -1,0 +1,38 @@
+{
+  "source_file": "embeddings_intro.md",
+  "summary": "An introduction to vector embeddings and their ability to capture semantic meaning, enabling semantic search that matches concepts rather than exact keywords.",
+  "entities": [
+    {
+      "name": "embedding model",
+      "type": "technology",
+      "context": "Maps text into a high-dimensional list of floating-point numbers"
+    },
+    {
+      "name": "vector space",
+      "type": "concept",
+      "context": "A space where texts with similar meanings point in similar directions"
+    },
+    {
+      "name": "semantic search",
+      "type": "concept",
+      "context": "Can match related terms with zero exact keywords, unlike SQL LIKE or keyword search"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "An embedding model maps text into a high-dimensional list of floating-point numbers.",
+      "date": null,
+      "confidence": 1.0
+    },
+    {
+      "statement": "Texts with similar meaning end up pointing in similar directions in vector space, even with zero exact keywords.",
+      "date": null,
+      "confidence": 1.0
+    },
+    {
+      "statement": "Semantic search can match terms like car with automobile, unlike SQL LIKE queries or keyword search.",
+      "date": null,
+      "confidence": 1.0
+    }
+  ]
+}
